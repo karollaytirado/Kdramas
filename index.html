@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Karo  - Tu comunidad definitiva de K-Dramas coreanos. Noticias, reseñas y comunidad para fans de dramas coreanos.">
+    <title>Karo K-Dramas - Tu Comunidad de Dramas Coreanos</title>
+    <style>
+        /* Variables CSS para consistencia */
+        :root {
+            --primary-color: #ff6b6b;
+            --primary-dark: #ff5252;
+            --primary-light: #ff8e8e;
+            --secondary-color: #ffeb3b;
+            --accent-color: #6b5b95;
+            --text-dark: #333333;
+            --text-medium: #555555;
+            --text-light: #888888;
+            --bg-light: #fff5f5;
+            --bg-white: #ffffff;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header mejorado */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        /* Navegación mejorada */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        nav a:hover, 
+        nav a.active,
+        nav a:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: 2px solid white;
+        }
+
+        /* Botón menú móvil */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero section mejorada */
+        .hero {
+            background: linear-gradient(rgba(255, 107, 107, 0.8), rgba(255, 107, 107, 0.9)), url('https://d3tvwjfge35btc.cloudfront.net/Assets/68/572/L_p0073357268.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn.primary {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        .btn.primary:hover,
+        .btn.primary:focus {
+            background-color: #f0d500;
+            transform: translateY(-2px);
+        }
+
+        .btn.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn.secondary:hover,
+        .btn.secondary:focus {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Sistema de pestañas mejorado */
+        .tabs {
+            display: flex;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            overflow: hidden;
+            margin-bottom: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--text-medium);
+            background: none;
+            border: none;
+            font-size: 16px;
+        }
+
+        .tab:hover,
+        .tab:focus {
+            background-color: #ffeaea;
+            outline: none;
+        }
+
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background-color: var(--bg-white);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 30px;
+            min-height: 400px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* Grid de dramas mejorado */
+        .dramas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .drama-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drama-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .drama-img {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .drama-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .drama-card:hover .drama-img img {
+            transform: scale(1.05);
+        }
+
+        .drama-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drama-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .drama-desc {
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .drama-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .drama-year, .drama-episodes {
+            background-color: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+
+        .drama-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .drama-btn:hover,
+        .drama-btn:focus {
+            background-color: var(--primary-dark);
+            outline: none;
+        }
+
+        /* Sección de noticias mejorada */
+        .news-item {
+            background-color: var(--bg-white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .news-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .news-img {
+            width: 200px;
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .news-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .news-content p {
+            color: var(--text-medium);
+            margin-bottom: 10px;
+        }
+
+        .news-date {
+            color: var(--primary-light);
+            font-size: 14px;
+        }
+
+        /* Sección de comunidad mejorada */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            border: 5px solid var(--secondary-color);
+        }
+
+        .profile-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .community-post {
+            background-color: var(--bg-white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .community-post:hover {
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .user-info h4 {
+            color: var(--primary-color);
+        }
+
+        .user-info p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .post-content p {
+            margin-bottom: 15px;
+            color: var(--text-medium);
+        }
+
+        .post-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-light);
+            background: none;
+            border: none;
+            font-size: 14px;
+        }
+
+        .post-action:hover,
+        .post-action:focus {
+            color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Footer mejorado */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-column {
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        /* Responsive design mejorado */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            
+            nav.active {
+                max-height: 300px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding-top: 15px;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .dramas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-item {
+                flex-direction: column;
+            }
+            
+            .news-img {
+                width: 100%;
+                height: 180px;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                text-align: center;
+            }
+        }
+
+        /* Mejoras de accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Contraste mejorado para accesibilidad */
+        .contrast-check {
+            /* Se asegura que el contraste sea al menos 4.5:1 para texto normal */
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* Enfoque visible para elementos interactivos */
+        a:focus,
+        button:focus,
+        .tab:focus,
+        .drama-btn:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* Estilos para modo de alto contraste */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #b30000;
+                --primary-dark: #800000;
+                --primary-light: #ff3333;
+                --secondary-color: #ffff00;
+                --text-dark: #000000;
+                --text-medium: #333333;
+                --text-light: #666666;
+                --bg-light: #ffffff;
+                --bg-white: #ffffff;
+            }
+        }
+
+        /* Estilos para notificaciones */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #6b5b95;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header mejorado con navegación semántica -->
+    <header role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="#" aria-label="Karo K-Dramas - Página de inicio">Karo<span></span> K-Dramas</a>
+                </div>
+                <button class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav role="navigation" aria-label="Navegación principal">
+                    <ul>
+                        <li><a href="#inicio-content" class="active">Inicio</a></li>
+                        <li><a href="#dramas-content">Dramas</a></li>
+                        <li><a href="#noticias-content">Noticias</a></li>
+                        <li><a href="#comunidad-content">Comunidad</a></li>
+                        <li><a href="#perfil">Mi Perfil</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero section mejorada -->
+    <section class="hero" role="banner" aria-labelledby="hero-heading">
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="hero-heading">Bienvenido a Karo K-Dramas</h1>
+                <p>Tu destino definitivo para noticias, reseñas y comunidad sobre dramas coreanos. Únete a miles de fans que comparten tu pasión por el K-Drama.</p>
+                <div class="hero-actions">
+                    <a href="#dramas-content" class="btn primary">Explorar Dramas</a>
+                    <a href="#comunidad-content" class="btn secondary">Unirse a la Comunidad</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main role="main">
+        <div class="container">
+            <!-- Sistema de pestañas mejorado -->
+            <div class="tabs" role="tablist" aria-label="Secciones principales">
+                <button class="tab active" role="tab" aria-selected="true" aria-controls="inicio-content" id="inicio-tab">Inicio</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="dramas-content" id="dramas-tab">Dramas</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="noticias-content" id="noticias-tab">Noticias</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="comunidad-content" id="comunidad-tab">Comunidad</button>
+            </div>
+
+            <!-- Contenido de pestañas -->
+            <section id="inicio-content" class="tab-content active" role="tabpanel" aria-labelledby="inicio-tab">
+                <h2>Destacados de la Semana</h2>
+                
+                <div class="dramas-grid">
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://d3tvwjfge35btc.cloudfront.net/Assets/68/572/L_p0073357268.jpg" alt="Poster del drama Goblin: The Lonely and Great God" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Goblin: The Lonely and Great God</h3>
+                            <p class="drama-desc">La historia de un inmortal Goblin y su romance con una estudiante de secundaria que puede ver fantasmas.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2016</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 9.2 de 10">
+                                <div class="stars" aria-hidden="true">★★★★★</div>
+                                <span>9.2/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdnUcZAg8iR4D3TS2XQy9XHzQYGCsPyNiGnI2PK9jpdMGLjVtISFEydZJq&s=10" alt="Poster del drama Crash Landing on You" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Crash Landing on You</h3>
+                            <p class="drama-desc">Una heredera surcoreana tiene un accidente de parapente y aterriza en Corea del Norte, donde conoce a un oficial del ejército.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2019</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 8.9 de 10">
+                                <div class="stars" aria-hidden="true">★★★★☆</div>
+                                <span>8.9/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://images.justwatch.com/poster/309693915/s718/temporada-1.jpg" alt="Poster del drama Itaewon Class" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Itaewon Class</h3>
+                            <p class="drama-desc">Un exconvicto abre un restaurante en Itaewon mientras busca venganza contra la empresa que destruyó a su familia.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2020</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 8.7 de 10">
+                                <div class="stars" aria-hidden="true">★★★★☆</div>
+                                <span>8.7/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="dramas-content" class="tab-content" role="tabpanel" aria-labelledby="dramas-tab">
+                <h2>Catálogo de K-Dramas</h2>
+                
+                <div class="dramas-grid">
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://images.justwatch.com/poster/301735111/s718/descendientes-del-sol.jpg" alt="Poster del drama Descendientes del Sol" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Descendientes del Sol</h3>
+                            <p class="drama-desc">La historia de amor entre un capitán de las fuerzas especiales y un médico en una zona de desastre.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2016</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 8.7 de 10">
+                                <div class="stars" aria-hidden="true">★★★★☆</div>
+                                <span>8.7/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://m.media-amazon.com/images/M/MV5BZmFmYTU0YTItZTk4ZS00ZWMzLThmOTgtOGIyOTBkY2QwZjc0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Poster del drama Hotel del Luna" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Hotel del Luna</h3>
+                            <p class="drama-desc">Un hotel místico que solo atiende a fantasmas, dirigido por una mujer atrapada por una maldición.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2019</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 8.6 de 10">
+                                <div class="stars" aria-hidden="true">★★★★☆</div>
+                                <span>8.6/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://m.media-amazon.com/images/M/MV5BNjA1YmJiNTMtMDc4OC00ZjlkLTgyMjctYzRmMWJhMmZhMjkyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Poster del drama Vincenzo" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Vincenzo</h3>
+                            <p class="drama-desc">Un consigliere mafioso coreano-italiano regresa a Corea y se involucra en una batalla legal contra un conglomerado.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2021</span>
+                                <span class="drama-episodes">20 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 9.0 de 10">
+                                <div class="stars" aria-hidden="true">★★★★★</div>
+                                <span>9.0/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <article class="drama-card">
+                        <div class="drama-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe6DDiOiEJmvsSEGzH_OItMKe4gNtJYRQAgr1mv5gJWA&s=10" alt="Poster del drama Start-Up" loading="lazy">
+                        </div>
+                        <div class="drama-info">
+                            <h3 class="drama-title">Start-Up</h3>
+                            <p class="drama-desc">Jóvenes emprendedores se sumergen en el competitivo mundo de las startups en el distrito tecnológico de Corea.</p>
+                            <div class="drama-meta">
+                                <span class="drama-year">2020</span>
+                                <span class="drama-episodes">16 episodios</span>
+                            </div>
+                            <div class="rating" aria-label="Calificación: 8.4 de 10">
+                                <div class="stars" aria-hidden="true">★★★★☆</div>
+                                <span>8.4/10</span>
+                            </div>
+                            <button class="drama-btn">Ver Detalles</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="noticias-content" class="tab-content" role="tabpanel" aria-labelledby="noticias-tab">
+                <h2>Últimas Noticias</h2>
+                
+                <article class="news-item">
+                    <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRphECC5pGLL5F2rMPjLvrjpkZJ_LDC9GJ57-XwNDiUSmFLzKiiF7RrWNw&s=10');"></div>
+                    <div class="news-content">
+                        <h3>Netflix anuncia nueva temporada de "Kingdom" para 2024</h3>
+                        <p>La popular serie zombie histórica regresará con nuevos episodios que continuarán la lucha del Príncipe Yi Chang contra la plaga.</p>
+                        <p class="news-date">Publicado: 15 de octubre, 2023</p>
+                    </div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-img" style="background-image: url('https://i.mydramalist.com/klwor_4f.jpg');"></div>
+                    <div class="news-content">
+                        <h3>Song Hye-kyo y Park Seo-joon confirmados para nuevo drama romántico</h3>
+                        <p>Los dos actores de renombre se unirán en "First Love, Last Love", un drama que explorará el amor a través de diferentes décadas.</p>
+                        <p class="news-date">Publicado: 12 de octubre, 2023</p>
+                    </div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxGm2MjNIfzeoPT9p0fwRAUBG-4xMYJ9BnY4XVYK3LWty9ZkpNYTTb6DU&s=10');"></div>
+                    <div class="news-content">
+                        <h3>K-Drama "The Glory" gana premio internacional a mejor serie extranjera</h3>
+                        <p>El drama de venganza escolar protagonizado por Song Hye-kyo ha sido reconocido en los premios International Drama Awards.</p>
+                        <p class="news-date">Publicado: 8 de octubre, 2023</p>
+                    </div>
+                </article>
+            </section>
+
+            <section id="comunidad-content" class="tab-content" role="tabpanel" aria-labelledby="comunidad-tab">
+                <div class="profile-header">
+                    <div class="profile-avatar">K</div>
+                    <div class="profile-info">
+                        <h2>Karo K-Drama Fan</h2>
+                        <p>Fanática de los K-Dramas desde 2015. Especializada en dramas románticos y de fantasía. Amante de la cultura coreana y el kimchi.</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-value">1.5K</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">420</div>
+                                <div class="stat-label">Seguidos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">156</div>
+                                <div class="stat-label">Reseñas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Actividad de la Comunidad</h2>
+                
+                <article class="community-post">
+                    <div class="post-header">
+                        <div class="user-avatar">K</div>
+                        <div class="user-info">
+                            <h4>Karo K-Drama Fan</h4>
+                            <p>Hace 2 horas</p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>¡Acabo de terminar "Goblin" por tercera vez y todavía me hace llorar! La química entre Gong Yoo y Kim Go-eun es increíble. ¿Cuál es su escena favorita?</p>
+                        <div class="post-img" style="background-image: url('https://images.justwatch.com/poster/185481575/s718/goblin-el-solitario-ser-inmortal.jpg');"></div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action">👍 68</button>
+                        <button class="post-action">💬 24</button>
+                        <button class="post-action">🔄 5</button>
+                    </div>
+                </article>
+                
+                <article class="community-post">
+                    <div class="post-header">
+                        <div class="user-avatar">SJ</div>
+                        <div class="user-info">
+                            <h4>SooJin_Kpop</h4>
+                            <p>Hace 5 horas</p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>¿Alguien más está esperando con ansias el nuevo drama de Park Hyung-sik? ¡Quedan solo 2 semanas para el estreno! Ya tengo preparados mis snacks coreanos. 🍿</p>
+                        <div class="post-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsORg9BIO0HXaNbG0mGKVireX8C80dzAwyYk9ESKeHnv7HWjKxs4TT__o&s=10');"></div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action">👍 42</button>
+                        <button class="post-action">💬 18</button>
+                        <button class="post-action">🔄 3</button>
+                    </div>
+                </article>
+            </section>
+        </div>
+        </div>
+    </footer>
+    </main>
+    
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Karo<span>Ft</span> K-Dramas</div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navegación</h3>
+                        <ul>
+                            <li><a href="#inicio-content">Inicio</a></li>
+                            <li><a href="#dramas-content">Dramas</a></li>
+                            <li><a href="#noticias-content">Noticias</a></li>
+                            <li><a href="#comunidad-content">Comunidad</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Recursos</h3>
+                        <ul>
+                            <li><a href="#">Calendario de Estrenos</a></li>
+                            <li><a href="#">Guía para Principiantes</a></li>
+                            <li><a href="#">Diccionario de K-Dramas</a></li>
+                            <li><a href="#">Foros de Discusión</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="#">Términos y Condiciones</a></li>
+                            <li><a href="#">Política de Privacidad</a></li>
+                            <li><a href="#">Cookies</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Síguenos en Facebook">FB</a>
+                    <a href="#" aria-label="Síguenos en Twitter">TW</a>
+                    <a href="#" aria-label="Síguenos en Instagram">IG</a>
+                    <a href="#" aria-label="Visita nuestro canal de YouTube">YT</a>
+                </div>
+                <p class="copyright">&copy; 2025 Karo K-Dramas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+<script>
+        // Funcionalidades mejoradas para Karo K-Dramas
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sistema de pestañas
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover clase activa de todas las pestañas y contenidos
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Agregar clase activa a la pestaña clickeada
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    
+                    // Mostrar el contenido correspondiente
+                    const tabId = tab.getAttribute('aria-controls');
+                    document.getElementById(tabId).classList.add('active');
+                });
+
+                // Manejo de teclado para pestañas
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        tab.click();
+                    }
+                });
+            });
+
+            // Menú móvil
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('nav');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                    const isExpanded = nav.classList.contains('active');
+                    menuToggle.setAttribute('aria-expanded', isExpanded);
+                    
+                    // Animación del botón hamburguesa
+                    const spans = menuToggle.querySelectorAll('span');
+                    if (isExpanded) {
+                        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                        spans[1].style.opacity = '0';
+                        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+                    } else {
+                        spans[0].style.transform = 'none';
+                        spans[1].style.opacity = '1';
+                        spans[2].style.transform = 'none';
+                    }
+                });
+            }
+
+            // Cerrar menú al hacer clic en un enlace (móvil)
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        nav.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        
+                        const spans = menuToggle.querySelectorAll('span');
+                        spans[0].style.transform = 'none';
+                        spans[1].style.opacity = '1';
+                        spans[2].style.transform = 'none';
+                    }
+                });
+            });
+
+            // Sistema de favoritos para dramas
+            const dramaButtons = document.querySelectorAll('.drama-btn');
+            dramaButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const dramaTitle = this.closest('.drama-card').querySelector('.drama-title').textContent;
+                    
+                    // Simulación de guardado en favoritos
+                    this.textContent = 'Agregado a Favoritos';
+                    this.style.backgroundColor = '#6b5b95';
+                    
+                    // Mostrar notificación
+                    showNotification(`"${dramaTitle}" agregado a tus favoritos`);
+                    
+                    // Revertir después de 2 segundos
+                    setTimeout(() => {
+                        this.textContent = 'Ver Detalles';
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                });
+            });
+
+            // Función para mostrar notificaciones
+            function showNotification(message) {
+                // Crear elemento de notificación
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                // Mostrar notificación
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Ocultar después de 3 segundos
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(150%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+
+            // Mejora de accesibilidad: navegación por teclado
+            document.addEventListener('keydown', function(e) {
+                // Saltar al contenido principal con tecla "M" (modo accesibilidad)
+                if (e.key === 'm' || e.key === 'M') {
+                    e.preventDefault();
+                    const mainContent = document.querySelector('main');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.tabIndex = -1;
+                    }
+                }
+            });
+
+            // Cargar más contenido al hacer scroll (simulación)
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY + window.innerHeight;
+                const pageHeight = document.documentElement.scrollHeight;
+                
+                // Si estamos cerca del final de la página, cargar más contenido
+                if (scrollPosition >= pageHeight - 500) {
+                    // En una implementación real, aquí cargaríamos más contenido
+                    console.log('Cargar más contenido...');
+                }
+            });
+
+            // Mejorar la experiencia de carga
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                
+                // Estilo inicial para transición suave
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
